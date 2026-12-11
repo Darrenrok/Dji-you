@@ -19881,16 +19881,19 @@ this.hideUnreleasedCards();
       return categoryHint;
     }
 
+    // Porn / NSFW / adult
+    const pornTypeHit = ['18+','porn', 'xxx', 'adult', 'nsfw', 'erotic', 'Tube'].some(t => allTypes.has(t));
+    const pornNameHit = /\b(porn|xxx|nsfw|adult|onlyporn|hentai|jav|eporner|xhamster|pornhub|tbl)\b/i.test(blob);
+    if (pornTypeHit || pornNameHit) return 'porn';
+	
+
+	
     // IPTV / live TV
     const iptvTypeHit = ['tv', 'channel', 'channels', 'radio', 'live'].some(t => allTypes.has(t));
     const iptvNameHit = /\b(iptv|live\s*tv|live\s*channel|tvvoo|m3u|playlist)\b/i.test(blob);
     if (iptvTypeHit || iptvNameHit) return 'iptv';
 
-    // Porn / NSFW / adult
-    const pornTypeHit = ['18+','porn', 'xxx', 'adult', 'nsfw', 'erotic', 'Tube'].some(t => allTypes.has(t));
-    const pornNameHit = /\b(porn|xxx|nsfw|adult|onlyporn|hentai|jav|eporner|xhamster|pornhub|tbl)\b/i.test(blob);
-    if (pornTypeHit || pornNameHit) return 'porn';
-
+    
     // Anime
     if (allTypes.has('anime') || /\banime\b/i.test(blob)) return 'anime';
 
